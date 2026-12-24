@@ -1,0 +1,40 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.people"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "People", ru = "Люди" }
+about = { en = "The people in your life and the companies you deal with", ru = "Люди в вашей жизни и организации" }
+
+[guide]
+summary = "One object per person or company. Link to it instead of writing a name. Read before adding people."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+place = "1"
+
+[roles]
+people = { en = "people", ru = "люди" }
+organizations = { en = "organizations", ru = "организации" }
+
+[[views]]
+id = "people"
+title = { en = "People", ru = "Люди" }
+kind = "cards"
+types = ["person"]
+cover = "photo"
+
+[[views]]
+id = "with"
+title = { en = "Together", ru = "Вместе" }
+kind = "timeline"
+types = ["*"]
+where = [{ prop = "people", op = "contains", value = "$page" }]
+
+[[pages]]
+id = "people"
+title = { en = "People", ru = "Люди" }
+home = true
+blocks = [{ view = "people" }]

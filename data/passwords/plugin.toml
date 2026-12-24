@@ -1,0 +1,15 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.passwords"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Logins", ru = "Доступы" }
+about = { en = "Where you are signed up and how to get in", ru = "Где вы зарегистрированы и как войти" }
+
+[guide]
+summary = "Secrets are encrypted on the device: no server and no AI can read them. Never ask for them or write them down."
+file = "guide.md"
+
+[roles]
+logins = { en = "logins", ru = "доступы" }

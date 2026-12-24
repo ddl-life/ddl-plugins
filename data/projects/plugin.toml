@@ -1,0 +1,45 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.projects"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Projects and goals", ru = "Проекты и цели" }
+about = { en = "What you are moving towards", ru = "К чему вы идёте" }
+
+[guide]
+summary = "Anything can be a project: a trip, a repair, a person to help. Add `managed` to its note instead of making a second one."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+task = "1"
+
+[roles]
+projects = { en = "projects", ru = "проекты" }
+goals = { en = "goals", ru = "цели" }
+
+[sections]
+result = { en = "Result", ru = "Итог" }
+
+[[views]]
+id = "open"
+title = { en = "Open tasks", ru = "Открытые задачи" }
+kind = "list"
+types = ["task"]
+where = [{ prop = "home", op = "eq", value = "$page" }, { prop = "status", op = "in", value = ["planned", "active"] }]
+
+[[views]]
+id = "projects"
+title = { en = "Projects", ru = "Проекты" }
+kind = "table"
+types = ["managed"]
+where = [{ prop = "status", op = "in", value = ["planned", "active", "paused"] }]
+columns = ["title", "status", "priority", "deadline", "goals"]
+groupBy = "status"
+
+[[pages]]
+id = "projects"
+title = { en = "Projects", ru = "Проекты" }
+home = true
+blocks = [{ view = "projects" }]

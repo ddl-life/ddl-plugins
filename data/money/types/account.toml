@@ -1,0 +1,70 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "account"
+version = "1.0"
+title = { en = "Account", ru = "Счёт" }
+icon = "landmark"
+about = "Where money lies: a card, cash, a wallet"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@accounts/{title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "Name", ru = "Название" }
+
+[properties.category]
+kind = "choice"
+title = { en = "Kind", ru = "Вид" }
+choices.card = { en = "Bank or card", ru = "Банк или карта" }
+choices.cash = { en = "Cash", ru = "Наличные" }
+choices.exchange = { en = "Exchange", ru = "Биржа" }
+choices.wallet = { en = "Wallet", ru = "Кошелёк" }
+
+[properties.currency]
+kind = "text"
+required = true
+title = { en = "Currency", ru = "Валюта" }
+min = 3
+max = 5
+
+[properties.bank]
+kind = "link"
+title = { en = "Bank", ru = "Банк" }
+to = "organization"
+inverse = { name = "accounts", title = { en = "Accounts", ru = "Счета" } }
+
+# The full number is not asked for on purpose.
+[properties.number_tail]
+kind = "text"
+title = { en = "Last digits", ru = "Последние цифры" }
+max = 4
+private = true
+
+[properties.balance]
+kind = "number"
+title = { en = "Balance", ru = "Остаток" }
+computed = true
+
+[properties.status]
+kind = "choice"
+title = { en = "Status", ru = "Статус" }
+choices.active = { en = "Open", ru = "Открыт" }
+choices.done = { en = "Closed", ru = "Закрыт" }
+
+[access]
+ai = "read"
+guests = "none"
+delete = "person"
+
+[[present.view]]
+hero = { title = "{title}", subtitle = "{balance} {currency}", badges = ["category", "status"] }
+
+[[present.view]]
+facts = ["bank", "number_tail"]
+
+[[present.view]]
+view = "payments"

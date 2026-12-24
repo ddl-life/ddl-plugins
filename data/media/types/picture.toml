@@ -1,0 +1,57 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "picture"
+version = "1.0"
+has = ["file", "located", "collected", "shot"]
+title = { en = "Picture", ru = "Снимок" }
+icon = "image"
+display = "{title}"
+about = "One photo or image"
+required = ["file", "taken"] # of the traits
+
+[keep]
+as = "row"
+database = "@media"
+part = "{YYYY}.csv"
+path = "@media/{YYYY-MM-DD} {title}.md"
+
+[access]
+ai = "propose"
+guests = "card"
+
+[time]
+start = "taken"
+
+[rules]
+identity = ["file"]
+
+[present]
+quick = ["rating"]
+
+[present.card]
+cover = "file"
+title = "{title}"
+
+[[present.view]]
+media = "file"
+
+[[present.view]]
+facts = ["taken", "place", "camera"]
+
+[[present.view]]
+related = { relation = "people", kind = "list" }
+
+[[present.view]]
+related = { relation = "trip", kind = "cards" }
+
+[[present.view]]
+map = true
+when = { prop = "lat", op = "exists" }
+
+[[present.edit]]
+fields = ["title", "people", "trip", "topics", "collections"]
+
+[[present.edit]]
+title = { en = "Place and time", ru = "Место и время" }
+fields = ["taken", "place", "lat", "lng"]
+collapsed = true

@@ -1,0 +1,81 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "income"
+version = "1.0"
+has = ["priced", "payment"]
+title = { en = "Income", ru = "Доход" }
+icon = "banknote"
+about = "One payment in"
+display = "{title} {amount} {currency}"
+form = ["amount", "category", "title"]
+required = ["amount", "currency", "date"] # of the traits
+
+[keep]
+as = "row"
+database = "@money/income"
+part = "{YYYY}.csv"
+path = "@money/{YYYY}/{YYYY-MM-DD} {title}.md"
+
+[properties.title]
+kind = "text"
+title = { en = "What for", ru = "За что" }
+
+[properties.category]
+kind = "choice"
+required = true
+title = { en = "Category", ru = "Категория" }
+open = true
+choices.salary = { en = "Salary", ru = "Зарплата" }
+choices.business = { en = "Business", ru = "Дело" }
+choices.gift = { en = "Gift", ru = "Подарок" }
+choices.other = { en = "Other", ru = "Прочее" }
+
+[time]
+start = "date"
+
+[rules]
+identity = ["bank_id"] # the same row of a statement twice is one record
+
+[rules.similar] # typed by hand and then came from the bank: ask, never merge silently
+equal = ["amount", "currency"]
+near = { date = "2d" }
+
+[access]
+ai = "propose"
+guests = "none"
+
+[capture]
+hint = "Money received: a salary, a refund"
+examples = ["зарплата 3000 usd"]
+
+[present.card]
+title = "{title}"
+subtitle = "{date}"
+badges = ["category"]
+
+[present]
+quick = ["category"]
+
+[[present.view]]
+hero = { title = "{amount} {currency}", subtitle = "{title} · {date}", badges = ["category"] }
+
+[[present.view]]
+facts = ["account", "payee", "base_amount", "at"]
+
+[[present.view]]
+media = "receipt"
+when = { prop = "receipt", op = "exists" }
+
+[[present.view]]
+body = true
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["amount", "currency", "category", "title", "date"]
+
+[[present.edit]]
+title = { en = "More", ru = "Подробнее" }
+fields = ["account", "payee", "receipt"]
+collapsed = true

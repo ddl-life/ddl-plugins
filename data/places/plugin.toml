@@ -1,0 +1,31 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.places"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Places", ru = "Места" }
+about = { en = "Countries, cities and spots", ru = "Страны, города и точки на карте" }
+
+[guide]
+summary = "One object per place. A city lies in a country through `place`. Read before adding places."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+located = "1"
+
+[roles]
+places = { en = "places", ru = "места" }
+
+[[views]]
+id = "map"
+title = { en = "Map", ru = "Карта" }
+kind = "map"
+types = ["located"] # everything that has a place, whoever made it
+
+[[pages]]
+id = "places"
+title = { en = "Places", ru = "Места" }
+home = true
+blocks = [{ view = "map" }]

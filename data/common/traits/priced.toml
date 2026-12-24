@@ -1,0 +1,14 @@
+#:schema ../../../../ddl-sdk/contract/manifest/trait.schema.json
+format = 1
+trait = "priced"
+version = "1.0"
+title = { en = "Has a price", ru = "Имеет цену" }
+about = "An amount of money"
+
+[properties.amount]
+kind = "money"
+
+[properties.currency]
+kind = "text"
+min = 3
+max = 5 # USDT is a currency too

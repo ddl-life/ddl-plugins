@@ -1,0 +1,35 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.calendar"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Calendar", ru = "Календарь" }
+about = { en = "Meetings, flights and everything with an hour", ru = "Встречи, рейсы и всё, у чего есть время" }
+
+[guide]
+summary = "One object per occurrence. Filled by calendar connectors. Read before creating events."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+timed = "1"
+located = "1"
+person = "1"
+trip = "1"
+
+[roles]
+calendar = { en = "calendar", ru = "календарь" }
+
+[[views]]
+id = "agenda"
+title = { en = "Agenda", ru = "Расписание" }
+kind = "calendar"
+types = ["timed"]
+date = "starts_at"
+
+[[pages]]
+id = "calendar"
+title = { en = "Calendar", ru = "Календарь" }
+home = true
+blocks = [{ view = "agenda" }]

@@ -1,0 +1,22 @@
+#:schema ../../../../ddl-sdk/contract/manifest/trait.schema.json
+format = 1
+trait = "located"
+version = "1.0"
+title = { en = "Has a place", ru = "Имеет место" }
+about = "Where it is or happened. Coordinates alone are enough, a plain name is fine until the place gets its own page"
+
+[properties.lat]
+kind = "number"
+min = -90
+max = 90
+
+[properties.lng]
+kind = "number"
+min = -180
+max = 180
+
+[properties.place]
+kind = "link"
+to = "place"
+inverse = { name = "here", title = { en = "What is here", ru = "Что здесь" } }
+title = { en = "Place", ru = "Место" }

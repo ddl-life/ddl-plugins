@@ -1,0 +1,60 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.travel"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Travel", ru = "Поездки" }
+about = { en = "Trips from plan to memories", ru = "Поездки от плана до воспоминаний" }
+
+[guide]
+summary = "One note per trip, from leaving home to coming back. Read before creating trips."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+period = "1"
+person = "1"
+expense = "1"
+place = "1"
+timed = "1"
+located = "1"
+priced = "1"
+file = "1"
+event = "1"
+
+[roles]
+travel = { en = "travel", ru = "путешествия" }
+
+[sections]
+impressions = { en = "Impressions", ru = "Впечатления" }
+plan = { en = "To prepare", ru = "Подготовка" }
+
+[[views]]
+id = "events"
+title = { en = "Schedule", ru = "Расписание" }
+kind = "timeline"
+types = ["event"]
+where = [{ prop = "trip", op = "eq", value = "$page" }]
+
+[[views]]
+id = "costs"
+title = { en = "Costs", ru = "Расходы" }
+kind = "table"
+types = ["expense"]
+where = [{ prop = "trip", op = "eq", value = "$page" }]
+groupBy = "category"
+summary = { amount = "sum" }
+
+[[views]]
+id = "all"
+title = { en = "Trips", ru = "Поездки" }
+kind = "cards"
+types = ["trip"]
+cover = "cover"
+
+[[pages]]
+id = "trips"
+title = { en = "Trips", ru = "Поездки" }
+home = true
+blocks = [{ view = "all" }]

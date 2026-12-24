@@ -1,0 +1,53 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.money"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Money", ru = "Деньги" }
+about = { en = "Spending, income, accounts and plans", ru = "Траты, доходы, счета и планы" }
+
+[guide]
+summary = "Expenses and income are rows, one per payment. Never add up currencies yourself, use base_amount. Read before writing money."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+priced = "1"
+trip = "1"
+organization = "1"
+
+[roles]
+money = { en = "money", ru = "деньги" }
+accounts = { en = "money/accounts", ru = "деньги/счета" }
+
+[[views]]
+id = "month"
+title = { en = "This month", ru = "За месяц" }
+kind = "table"
+types = ["expense"]
+where = [{ prop = "date", op = "gte", value = "$month" }]
+groupBy = "category"
+summary = { base_amount = "sum" }
+
+[[views]]
+id = "payments"
+title = { en = "Payments", ru = "Платежи" }
+kind = "table"
+types = ["payment"]
+where = [{ prop = "account", op = "eq", value = "$page" }]
+sort = [{ by = "date", desc = true }]
+
+[[views]]
+id = "due"
+title = { en = "Coming up", ru = "Предстоит" }
+kind = "list"
+types = ["budget"]
+where = [{ prop = "due", op = "exists" }]
+sort = [{ by = "due" }]
+
+[[pages]]
+id = "money"
+title = { en = "Money", ru = "Деньги" }
+home = true
+blocks = [{ view = "month" }, { view = "due" }]

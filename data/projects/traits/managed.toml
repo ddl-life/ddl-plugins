@@ -1,0 +1,45 @@
+#:schema ../../../../ddl-sdk/contract/manifest/trait.schema.json
+format = 1
+trait = "managed"
+version = "1.0"
+title = { en = "Project", ru = "Проект" }
+about = "Has a status, a priority and goals, and is watched until it is finished"
+addable = true # to one object of any type
+
+[properties.status]
+kind = "choice"
+title = { en = "Status", ru = "Статус" }
+
+[properties.status.choices]
+planned = { en = "Planned", ru = "В планах" }
+active = { en = "In progress", ru = "В работе" }
+paused = { en = "On hold", ru = "На паузе" }
+done = { en = "Done", ru = "Готово" }
+cancelled = { en = "Cancelled", ru = "Отменено" }
+
+[properties.priority]
+kind = "choice"
+title = { en = "Priority", ru = "Приоритет" }
+choices = ["P1", "P2", "P3", "P4", "P5"]
+
+[properties.deadline]
+kind = "date"
+title = { en = "Deadline", ru = "Срок" }
+
+[properties.goals]
+kind = "link"
+many = true
+to = "goal"
+inverse = { name = "projects", title = { en = "Projects", ru = "Проекты" } }
+title = { en = "Goals", ru = "Цели" }
+
+[present]
+title = { en = "Project", ru = "Проект" }
+quick = ["status", "priority"]
+edit = ["status", "priority", "deadline", "goals"]
+
+[[present.view]]
+facts = ["status", "priority", "deadline", "goals"]
+
+[[present.view]]
+view = "open"

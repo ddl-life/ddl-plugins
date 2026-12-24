@@ -1,0 +1,95 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "trip"
+version = "1.0"
+has = ["period"]
+title = { en = "Trip", ru = "Поездка" }
+icon = "plane"
+about = "A whole trip, not one flight"
+display = "{title}"
+required = ["start"] # of the traits
+
+[keep]
+as = "note"
+path = "@travel/{YYYY}/{YYYY-MM-DD} {title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "Title", ru = "Название" }
+
+[properties.cover]
+kind = "file"
+title = { en = "Cover", ru = "Обложка" }
+
+[properties.status]
+kind = "choice"
+title = { en = "Status", ru = "Статус" }
+
+[properties.status.choices]
+planned = { en = "Planned", ru = "В планах" }
+active = { en = "On the way", ru = "Идёт" }
+paused = { en = "On hold", ru = "Отложена" }
+done = { en = "Done", ru = "Завершена" }
+cancelled = { en = "Cancelled", ru = "Отменена" }
+
+[properties.places]
+kind = "link"
+many = true
+to = "place"
+inverse = { name = "trips", title = { en = "Trips", ru = "Поездки" } }
+title = { en = "Places", ru = "Места" }
+
+[properties.companions]
+kind = "link"
+many = true
+to = "person"
+inverse = { name = "trips", title = { en = "Trips", ru = "Поездки" } }
+title = { en = "With", ru = "С кем" }
+
+[access]
+ai = "propose"
+share = ["view", "suggest", "edit"]
+
+[capture]
+hint = "Several bookings or pictures far from home, close in time"
+
+[time]
+start = "start"
+end = "end"
+
+[present]
+quick = ["status"]
+
+[present.card]
+cover = "cover"
+title = "{title}"
+subtitle = "{start} – {end}"
+badges = ["status"]
+
+[[present.view]]
+hero = { cover = "cover", title = "{title}", subtitle = "{start} – {end}", badges = ["status"] }
+
+[[present.view]]
+facts = ["places", "companions"]
+
+[[present.view]]
+stat = { title = { en = "Spent", ru = "Потрачено" }, types = ["expense"], where = [{ prop = "trip", op = "eq", value = "$page" }], sum = "amount", by = "currency" }
+
+[[present.view]]
+tabs = [
+  { title = { en = "Plan", ru = "План" }, blocks = [{ related = { relation = "bookings", kind = "timeline" } }, { view = "events" }, { section = "plan" }] },
+  { title = { en = "Memories", ru = "Впечатления" }, blocks = [{ related = { relation = "shots", kind = "cards", limit = 12 } }, { section = "impressions" }] },
+  { title = { en = "Costs", ru = "Расходы" }, blocks = [{ view = "costs" }] },
+]
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["title", "start", "end", "places", "companions"]
+
+[[present.edit]]
+title = { en = "Look", ru = "Вид" }
+fields = ["cover", "status"]
+collapsed = true

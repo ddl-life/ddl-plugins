@@ -1,0 +1,46 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "illness"
+version = "1.0"
+has = ["period"]
+title = { en = "Illness", ru = "Болезнь" }
+icon = "thermometer"
+about = "One illness from first sign to recovery, with everything done about it"
+display = "{title}"
+required = ["start"] # of the traits
+
+[keep]
+as = "note"
+path = "@health/{YYYY-MM} {title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "What", ru = "Что" }
+
+[properties.status]
+kind = "choice"
+title = { en = "Status", ru = "Статус" }
+choices.active = { en = "Going on", ru = "Идёт" }
+choices.done = { en = "Over", ru = "Прошла" }
+
+[time]
+start = "start"
+end = "end"
+
+[access]
+sensitive = true
+lock = "offer"
+level = "yellow"
+
+[present]
+quick = ["status"]
+
+[[present.view]]
+hero = { title = "{title}", subtitle = "{start} – {end}", badges = ["status"] }
+
+[[present.view]]
+body = true
+
+[[present.view]]
+related = { relation = "visits", kind = "timeline" }

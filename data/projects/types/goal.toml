@@ -1,0 +1,52 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "goal"
+version = "1.0"
+title = { en = "Goal", ru = "Цель" }
+icon = "flag"
+about = "What for. Reached through projects"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@goals/{title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+
+[properties.category]
+kind = "choice"
+title = { en = "Kind", ru = "Вид" }
+
+[properties.category.choices]
+goal = { en = "Goal", ru = "Цель" }
+dream = { en = "Dream", ru = "Мечта" }
+direction = { en = "Direction", ru = "Направление" }
+
+[properties.status]
+kind = "choice"
+title = { en = "Status", ru = "Статус" }
+
+[properties.status.choices]
+planned = { en = "Planned", ru = "В планах" }
+active = { en = "In progress", ru = "В работе" }
+paused = { en = "On hold", ru = "На паузе" }
+done = { en = "Done", ru = "Готово" }
+cancelled = { en = "Cancelled", ru = "Отменено" }
+
+[properties.deadline]
+kind = "date"
+title = { en = "Deadline", ru = "Срок" }
+
+[present]
+quick = ["status"]
+
+[[present.view]]
+hero = { title = "{title}", badges = ["status"] }
+
+[[present.view]]
+body = true
+
+[[present.view]]
+related = { relation = "projects", kind = "table" }

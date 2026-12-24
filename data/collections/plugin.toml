@@ -1,0 +1,82 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.collections"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Collections", ru = "Коллекции" }
+about = { en = "Books, comics, memes and anything else you collect", ru = "Книги, комиксы, мемы и всё, что вы собираете" }
+
+[guide]
+summary = "One note per thing, plus notes for collections that gather them. Read before adding a book, comic, meme or other item."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+collected = "1"
+person = "1"
+
+[roles]
+collections = { en = "collections", ru = "коллекции" }
+library = { en = "library", ru = "библиотека" }
+comics = { en = "comics", ru = "комиксы" }
+memes = { en = "memes", ru = "мемы" }
+
+[sections]
+notes = { en = "Notes", ru = "Заметки" }
+quotes = { en = "Quotes", ru = "Цитаты" }
+
+[[views]]
+id = "inside"
+title = { en = "In this collection", ru = "В этой коллекции" }
+kind = "cards"
+types = ["collected"]
+cover = "cover"
+where = [{ prop = "collections", op = "contains", value = "$page" }]
+
+[[views]]
+id = "shelf"
+title = { en = "Books", ru = "Книги" }
+kind = "cards"
+types = ["book"]
+cover = "cover"
+groupBy = "status"
+
+[[views]]
+id = "series"
+title = { en = "Comics", ru = "Комиксы" }
+kind = "table"
+types = ["comic"]
+groupBy = "series"
+columns = ["issue", "title", "owned", "status"]
+
+[[views]]
+id = "memes"
+title = { en = "Memes", ru = "Мемы" }
+kind = "cards"
+types = ["meme"]
+cover = "file"
+groupBy = "topics"
+
+[[views]]
+id = "lent"
+title = { en = "Lent out", ru = "Отдано почитать" }
+kind = "list"
+types = ["book"]
+where = [{ prop = "lent_to", op = "exists" }]
+
+[[pages]]
+id = "library"
+title = { en = "Library", ru = "Библиотека" }
+home = true
+blocks = [{ view = "shelf" }, { view = "lent" }]
+
+[[pages]]
+id = "comics"
+title = { en = "Comics", ru = "Комиксы" }
+blocks = [{ view = "series" }]
+
+[[pages]]
+id = "memes"
+title = { en = "Memes", ru = "Мемы" }
+blocks = [{ view = "memes" }]

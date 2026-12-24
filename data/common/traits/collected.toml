@@ -1,0 +1,27 @@
+#:schema ../../../../ddl-sdk/contract/manifest/trait.schema.json
+format = 1
+trait = "collected"
+version = "1.0"
+title = { en = "Can be collected", ru = "Можно собирать" }
+about = "A thing people keep in collections"
+
+[properties.title]
+kind = "text"
+
+[properties.cover]
+kind = "file"
+
+[properties.topics]
+kind = "text"
+many = true
+title = { en = "Topics", ru = "Темы" }
+
+[properties.rating]
+kind = "rating"
+
+[properties.collections]
+kind = "link"
+many = true
+to = "collection"
+inverse = { name = "items", title = { en = "In this collection", ru = "В этой коллекции" } }
+title = { en = "Collections", ru = "Коллекции" }

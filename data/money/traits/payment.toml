@@ -1,0 +1,58 @@
+#:schema ../../../../ddl-sdk/contract/manifest/trait.schema.json
+format = 1
+trait = "payment"
+version = "1.0"
+title = { en = "Is a payment", ru = "Это платёж" }
+about = "Money that came or went: when, from which account, how much in the main currency"
+
+[properties.date]
+kind = "date"
+title = { en = "Date", ru = "Дата" }
+
+[properties.at]
+kind = "datetime"
+title = { en = "Time", ru = "Время" }
+show = "more"
+
+[properties.account]
+kind = "link"
+title = { en = "Account", ru = "Счёт" }
+to = "account"
+inverse = { name = "payments", title = { en = "Payments", ru = "Платежи" } }
+
+[properties.payee]
+kind = "text"
+title = { en = "Who", ru = "Кому или от кого" }
+
+[properties.receipt]
+kind = "file"
+title = { en = "Receipt", ru = "Чек" }
+
+# Paid 50 000 VND from an account in dollars: what the account lost.
+[properties.account_amount]
+kind = "number"
+title = { en = "Taken from the account", ru = "Списано со счёта" }
+show = "more"
+
+[properties.account_currency]
+kind = "text"
+title = { en = "Currency of the account", ru = "Валюта счёта" }
+show = "hidden"
+
+# Counted by the platform at the rate of the day, so sums in different currencies add up.
+[properties.base_amount]
+kind = "number"
+title = { en = "In the main currency", ru = "В основной валюте" }
+computed = true
+show = "more"
+
+[properties.base_currency]
+kind = "text"
+title = { en = "Main currency", ru = "Основная валюта" }
+computed = true
+show = "hidden"
+
+[properties.bank_id]
+kind = "text"
+title = { en = "Id at the bank", ru = "Номер в банке" }
+show = "hidden"

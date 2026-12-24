@@ -1,0 +1,17 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.common"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Common", ru = "Общее" }
+about = { en = "Building blocks shared by all types", ru = "Общие части для всех типов" }
+
+# `located` points to a place, so the two are always installed together.
+[uses]
+place = "1"
+collection = "1"
+
+[guide]
+summary = "Traits used by other plugins: where, when, how much, which file. Defines no objects of its own."
+file = "guide.md"

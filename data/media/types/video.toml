@@ -1,0 +1,62 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "video"
+version = "1.0"
+has = ["file", "located", "collected", "shot"]
+title = { en = "Video", ru = "Видео" }
+icon = "video"
+display = "{title}"
+about = "One video"
+required = ["file", "taken"] # of the traits
+
+[keep]
+as = "row"
+database = "@media/videos"
+part = "{YYYY}.csv"
+path = "@media/videos/{YYYY-MM-DD} {title}.md"
+
+[properties.seconds]
+kind = "integer"
+title = { en = "Length", ru = "Длина" }
+unit = "s"
+
+[access]
+ai = "propose"
+guests = "card"
+
+[time]
+start = "taken"
+
+[rules]
+identity = ["file"]
+
+[present]
+quick = ["rating"]
+
+[present.card]
+cover = "file"
+title = "{title}"
+
+[[present.view]]
+media = "file"
+
+[[present.view]]
+facts = ["taken", "seconds", "place", "camera"]
+
+[[present.view]]
+related = { relation = "people", kind = "list" }
+
+[[present.view]]
+related = { relation = "trip", kind = "cards" }
+
+[[present.view]]
+map = true
+when = { prop = "lat", op = "exists" }
+
+[[present.edit]]
+fields = ["title", "people", "trip", "topics", "collections"]
+
+[[present.edit]]
+title = { en = "Place and time", ru = "Место и время" }
+fields = ["taken", "place", "lat", "lng"]
+collapsed = true

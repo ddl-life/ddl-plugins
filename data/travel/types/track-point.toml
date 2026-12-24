@@ -1,0 +1,35 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "track-point"
+version = "1.0"
+has = ["located"]
+title = { en = "Point on the way", ru = "Точка пути" }
+icon = "route"
+about = "Where you were at one moment. Kept only if you turn it on"
+display = "{at}"
+required = ["lat", "lng"] # of the traits
+
+[keep]
+as = "row"
+database = "@travel/track"
+part = "{YYYY}.csv"
+
+[properties.at]
+kind = "datetime"
+required = true
+title = { en = "When", ru = "Когда" }
+
+[properties.trip]
+kind = "link"
+title = { en = "Trip", ru = "Поездка" }
+to = "trip"
+inverse = { name = "track", title = { en = "Track", ru = "Путь" } }
+
+[time]
+start = "at"
+
+[rules]
+identity = ["at"]
+
+[access]
+sensitive = true

@@ -1,0 +1,57 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "login"
+version = "1.0"
+title = { en = "Login", ru = "Доступ" }
+icon = "key-round"
+about = "An account on a site or service"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@logins/{title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "Service", ru = "Сервис" }
+
+[properties.site]
+kind = "url"
+title = { en = "Site", ru = "Сайт" }
+
+[properties.user_name]
+kind = "text"
+title = { en = "User name", ru = "Имя входа" }
+
+[properties.password]
+kind = "secret"
+title = { en = "Password", ru = "Пароль" }
+
+[properties.one_time]
+kind = "secret"
+title = { en = "One-time codes", ru = "Одноразовые коды" }
+
+# Which phone or mailbox gets the codes: shows what stops working when a number is lost.
+[properties.through]
+kind = "link"
+many = true
+title = { en = "Signs in through", ru = "Вход через" }
+to = "login"
+inverse = { name = "opens", title = { en = "Opens", ru = "Открывает" } }
+
+[access]
+sensitive = true
+level = "red"
+lock = "always" # kinds marked secret are encrypted in any case, here the whole object is
+delete = "person"
+share = ["view"]
+
+[[present.view]]
+hero = { title = "{title}", subtitle = "{user_name}" }
+
+[[present.view]]
+facts = ["site", "user_name", "password", "one_time", "through"]
+
+[[present.view]]
+related = { relation = "opens", kind = "list" }

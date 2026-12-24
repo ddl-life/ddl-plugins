@@ -1,0 +1,114 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "person"
+version = "1.0"
+title = { en = "Person", ru = "Человек" }
+icon = "user"
+about = "Somebody you know. Yourself too"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@people/{title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "Name", ru = "Имя" }
+
+[properties.photo]
+kind = "file"
+title = { en = "Photo", ru = "Фото" }
+
+[properties.relation]
+kind = "choice"
+title = { en = "Who", ru = "Кто" }
+open = true
+choices.family = { en = "Family", ru = "Семья" }
+choices.friend = { en = "Friend", ru = "Друг" }
+choices.work = { en = "Work", ru = "Работа" }
+choices.other = { en = "Other", ru = "Другое" }
+
+# The year may be unknown: 1990-05-17 or --05-17.
+[properties.birthday]
+kind = "partdate"
+title = { en = "Birthday", ru = "День рождения" }
+
+[properties.phones]
+kind = "phone"
+many = true
+title = { en = "Phones", ru = "Телефоны" }
+private = true # never in a shared link, even when the person is
+
+[properties.emails]
+kind = "email"
+many = true
+title = { en = "Email", ru = "Почта" }
+private = true
+
+[properties.messenger]
+kind = "text"
+title = { en = "Messenger", ru = "Мессенджер" }
+private = true
+
+[properties.city]
+kind = "text"
+title = { en = "City", ru = "Город" }
+
+[properties.works_at]
+kind = "link"
+title = { en = "Works at", ru = "Где работает" }
+to = "organization"
+inverse = { name = "staff", title = { en = "People here", ru = "Кто здесь работает" } }
+
+[properties.related]
+kind = "link"
+many = true
+title = { en = "Family and friends", ru = "Родные и друзья" }
+to = "person"
+inverse = { name = "related_to", title = { en = "Related to", ru = "Связан с" } }
+
+[rules]
+[rules.similar]
+equal = ["title"]
+
+[access]
+ai = "propose"
+guests = "card" # a guest who sees a trip sees who went, not the whole page
+delete = "person"
+
+[capture]
+hint = "A contact card, a signature under a letter, a new acquaintance"
+
+[present.card]
+cover = "photo"
+title = "{title}"
+subtitle = "{city}"
+badges = ["relation"]
+
+[[present.view]]
+hero = { cover = "photo", title = "{title}", badges = ["relation"] }
+
+[[present.view]]
+facts = ["birthday", "phones", "emails", "messenger", "city", "works_at", "related"]
+
+[[present.view]]
+body = true
+
+[[present.view]]
+view = "with"
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["title", "relation", "birthday", "photo"]
+
+[[present.edit]]
+title = { en = "Contacts", ru = "Контакты" }
+fields = ["phones", "emails", "messenger", "city"]
+
+[[present.edit]]
+title = { en = "Connections", ru = "Связи" }
+fields = ["works_at", "related"]
+collapsed = true

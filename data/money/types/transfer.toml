@@ -1,0 +1,83 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "transfer"
+version = "1.0"
+has = ["priced"]
+title = { en = "Transfer", ru = "Перевод" }
+icon = "arrow-right-left"
+about = "Between your own accounts. Neither spending nor income"
+display = "{from_account} → {to_account} {amount} {currency}"
+form = ["from_account", "to_account", "amount"]
+required = ["amount", "currency"] # of the traits
+
+[keep]
+as = "row"
+database = "@money/transfers"
+part = "{YYYY}.csv"
+
+[properties.date]
+kind = "date"
+required = true
+title = { en = "Date", ru = "Дата" }
+
+[properties.at]
+kind = "datetime"
+title = { en = "Time", ru = "Время" }
+show = "more"
+
+[properties.from_account]
+kind = "link"
+required = true
+title = { en = "From", ru = "Откуда" }
+to = "account"
+inverse = { name = "transfers_out", title = { en = "Transfers out", ru = "Переводы отсюда" } }
+
+[properties.to_account]
+kind = "link"
+required = true
+title = { en = "To", ru = "Куда" }
+to = "account"
+inverse = { name = "transfers_in", title = { en = "Transfers in", ru = "Переводы сюда" } }
+
+[properties.to_amount]
+kind = "money"
+title = { en = "Received", ru = "Пришло" }
+
+[properties.to_currency]
+kind = "text"
+title = { en = "Received in", ru = "Валюта прихода" }
+min = 3
+max = 5
+
+[properties.title]
+kind = "text"
+title = { en = "Note", ru = "Пометка" }
+
+[properties.rate]
+kind = "number"
+title = { en = "Rate", ru = "Курс" }
+computed = true
+
+[properties.bank_id]
+kind = "text"
+title = { en = "Id at the bank", ru = "Номер в банке" }
+show = "hidden"
+
+[time]
+start = "date"
+
+[rules]
+identity = ["bank_id"]
+
+[access]
+ai = "propose"
+guests = "none"
+
+[[present.view]]
+hero = { title = "{amount} {currency}", subtitle = "{from_account} → {to_account}" }
+
+[[present.view]]
+facts = ["date", "to_amount", "to_currency", "rate"]
+
+[[present.edit]]
+fields = ["from_account", "to_account", "amount", "currency", "to_amount", "to_currency", "date"]

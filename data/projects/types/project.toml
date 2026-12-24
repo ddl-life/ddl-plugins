@@ -1,0 +1,37 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "project"
+version = "1.0"
+has = ["managed"]
+title = { en = "Project", ru = "Проект" }
+icon = "target"
+about = "A project that is nothing else. A trip or a repair gets the trait instead"
+display = "{title}"
+required = ["status"] # of the traits
+
+[keep]
+as = "note"
+path = "@projects/{title}.md"
+location = "free"
+
+[keep.template]
+en = """
+## Tasks
+
+## {{section:result}}
+"""
+ru = """
+## Задачи
+
+## {{section:result}}
+"""
+
+[properties.title]
+kind = "text"
+required = true
+
+[[rules.checks]]
+when = [{ prop = "status", op = "eq", value = "active" }]
+require = [{ prop = "goals", op = "exists" }]
+message = { en = "No goal: what is it for?", ru = "Нет цели: зачем он?" }
+level = "warning"

@@ -1,0 +1,76 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "booking"
+version = "1.0"
+has = ["timed", "located", "priced", "file"]
+title = { en = "Booking", ru = "Бронь" }
+icon = "ticket"
+about = "A flight, a hotel, a ticket: something paid for or reserved for a trip"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@travel/{YYYY}/{YYYY-MM-DD} {title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "What", ru = "Что" }
+
+[properties.category]
+kind = "choice"
+required = true
+title = { en = "Kind", ru = "Вид" }
+choices.flight = { en = "Flight", ru = "Рейс" }
+choices.stay = { en = "Stay", ru = "Жильё" }
+choices.ride = { en = "Train or bus", ru = "Поезд или автобус" }
+choices.car = { en = "Car", ru = "Машина" }
+choices.ticket = { en = "Ticket", ru = "Билет" }
+
+[properties.trip]
+kind = "link"
+title = { en = "Trip", ru = "Поездка" }
+to = "trip"
+inverse = { name = "bookings", title = { en = "Bookings", ru = "Брони" } }
+
+[properties.code]
+kind = "text"
+title = { en = "Booking code", ru = "Код брони" }
+private = true
+
+[properties.paid]
+kind = "link"
+title = { en = "Paid with", ru = "Оплата" }
+to = "expense"
+inverse = { name = "booking", title = { en = "Booking", ru = "Бронь" } }
+
+[time]
+start = "starts_at"
+end = "ends_at"
+
+[rules]
+identity = ["code", "starts_at"]
+
+[access]
+ai = "propose"
+
+[capture]
+hint = "A booking confirmation, a boarding pass, a ticket"
+
+[present.card]
+title = "{title}"
+subtitle = "{starts_at}"
+badges = ["category"]
+
+[[present.view]]
+hero = { title = "{title}", subtitle = "{starts_at} – {ends_at}", badges = ["category"] }
+
+[[present.view]]
+facts = ["code", "place", "amount", "currency", "trip", "paid"]
+
+[[present.view]]
+media = "file"
+when = { prop = "file", op = "exists" }
+
+[[present.view]]
+body = true

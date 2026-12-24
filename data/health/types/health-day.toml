@@ -1,0 +1,87 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "health-day"
+version = "1.0"
+title = { en = "Day in numbers", ru = "День в цифрах" }
+icon = "activity"
+about = "What devices measured on one day. Data only, thoughts go to the diary"
+display = "{date}"
+
+[keep]
+as = "row"
+database = "@health/days"
+part = "{YYYY}.csv"
+
+[properties.date]
+kind = "date"
+required = true
+title = { en = "Date", ru = "Дата" }
+
+[properties.tz]
+kind = "text"
+title = { en = "Time zone", ru = "Часовой пояс" }
+show = "hidden"
+
+[properties.steps]
+kind = "integer"
+title = { en = "Steps", ru = "Шаги" }
+
+[properties.distance_m]
+kind = "number"
+title = { en = "Distance", ru = "Расстояние" }
+unit = "m"
+
+[properties.calories]
+kind = "number"
+title = { en = "Energy spent", ru = "Расход энергии" }
+unit = "kcal"
+
+[properties.active_min]
+kind = "minutes"
+title = { en = "Active", ru = "Активность" }
+
+[properties.hr_avg]
+kind = "number"
+title = { en = "Average pulse", ru = "Средний пульс" }
+unit = "bpm"
+
+[properties.hr_max]
+kind = "number"
+title = { en = "Highest pulse", ru = "Наибольший пульс" }
+unit = "bpm"
+show = "more"
+
+[properties.hr_resting]
+kind = "number"
+title = { en = "Resting pulse", ru = "Пульс покоя" }
+unit = "bpm"
+
+[properties.sleep_min]
+kind = "minutes"
+title = { en = "Sleep", ru = "Сон" }
+computed = true
+
+[properties.food_kcal]
+kind = "number"
+title = { en = "Eaten", ru = "Съедено" }
+unit = "kcal"
+computed = true
+
+[time]
+start = "date"
+
+[rules]
+identity = ["date"]
+managed = ["tz", "steps", "distance_m", "calories", "active_min", "hr_avg", "hr_max", "hr_resting"]
+
+[access]
+sensitive = true
+
+[[present.view]]
+hero = { title = "{date}" }
+
+[[present.view]]
+facts = ["steps", "distance_m", "calories", "active_min", "hr_avg", "hr_resting", "sleep_min", "food_kcal"]
+
+[[present.view]]
+view = "ate"

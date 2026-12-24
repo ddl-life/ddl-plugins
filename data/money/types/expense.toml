@@ -1,0 +1,95 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "expense"
+version = "1.0"
+has = ["priced", "payment"]
+title = { en = "Expense", ru = "Трата" }
+icon = "wallet"
+about = "One payment out. A coffee is a row, a dinner worth a story becomes a note"
+display = "{title} {amount} {currency}"
+form = ["amount", "category", "title"]
+required = ["amount", "currency", "date"] # of the traits
+
+[keep]
+as = "row"
+database = "@money/expenses"
+part = "{YYYY}.csv"
+path = "@money/{YYYY}/{YYYY-MM-DD} {title}.md" # once there is a text about it
+
+[properties.title]
+kind = "text"
+title = { en = "What", ru = "На что" }
+
+[properties.category]
+kind = "choice"
+required = true
+title = { en = "Category", ru = "Категория" }
+open = true
+choices.food = { en = "Food", ru = "Еда" }
+choices.home = { en = "Home", ru = "Жильё" }
+choices.transport = { en = "Transport", ru = "Транспорт" }
+choices.travel = { en = "Travel", ru = "Поездки" }
+choices.health = { en = "Health", ru = "Здоровье" }
+choices.fun = { en = "Fun", ru = "Отдых" }
+choices.other = { en = "Other", ru = "Прочее" }
+
+[properties.trip]
+kind = "link"
+title = { en = "Trip", ru = "Поездка" }
+to = "trip"
+inverse = { name = "expenses", title = { en = "Costs", ru = "Расходы" } }
+
+[properties.shared]
+kind = "yesno"
+title = { en = "Split with others", ru = "Делим с другими" }
+show = "more"
+
+[time]
+start = "date"
+
+[rules]
+identity = ["bank_id"] # the same row of a statement twice is one record
+
+[rules.similar] # typed by hand and then came from the bank: ask, never merge silently
+equal = ["amount", "currency"]
+near = { date = "2d" }
+
+[access]
+ai = "propose"
+guests = "none"
+
+[capture]
+hint = "A receipt, a payment message from a bank, a short text with a sum"
+examples = ["кофе 120", "taxi 90 thb"]
+
+[present.card]
+title = "{title}"
+subtitle = "{date}"
+badges = ["category"]
+
+[present]
+quick = ["category"]
+
+[[present.view]]
+hero = { title = "{amount} {currency}", subtitle = "{title} · {date}", badges = ["category"] }
+
+[[present.view]]
+facts = ["account", "payee", "trip", "base_amount", "at"]
+
+[[present.view]]
+media = "receipt"
+when = { prop = "receipt", op = "exists" }
+
+[[present.view]]
+body = true
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["amount", "currency", "category", "title", "date"]
+
+[[present.edit]]
+title = { en = "More", ru = "Подробнее" }
+fields = ["account", "payee", "trip", "receipt", "shared"]
+collapsed = true

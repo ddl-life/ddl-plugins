@@ -1,0 +1,108 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "event"
+version = "1.0"
+has = ["timed", "located"]
+title = { en = "Event", ru = "Событие" }
+icon = "calendar"
+about = "Something that happens at a set time"
+display = "{title}"
+form = ["title", "starts_at", "place"]
+required = ["starts_at"] # of the traits
+
+[keep]
+as = "note"
+path = "@calendar/{YYYY}/{MM}/{YYYY-MM-DD} {title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "Title", ru = "Название" }
+
+[properties.all_day]
+kind = "yesno"
+title = { en = "All day", ru = "Весь день" }
+
+[properties.status]
+kind = "choice"
+title = { en = "Status", ru = "Статус" }
+choices.planned = { en = "Planned", ru = "Будет" }
+choices.cancelled = { en = "Cancelled", ru = "Отменено" }
+
+[properties.attended]
+kind = "yesno"
+title = { en = "I was there", ru = "Я был" }
+
+[properties.people]
+kind = "link"
+many = true
+title = { en = "With", ru = "С кем" }
+to = "person"
+inverse = { name = "events", title = { en = "Events", ru = "События" } }
+
+[properties.trip]
+kind = "link"
+title = { en = "Trip", ru = "Поездка" }
+to = "trip"
+inverse = { name = "events", title = { en = "Events", ru = "События" } }
+
+# Set by the connector. The same invitation in two calendars is one event.
+[properties.uid]
+kind = "text"
+title = { en = "Id in the calendar", ru = "Номер в календаре" }
+show = "hidden"
+
+[properties.calendar]
+kind = "text"
+title = { en = "Calendar", ru = "Календарь" }
+show = "more"
+
+[time]
+start = "starts_at"
+end = "ends_at"
+
+[rules]
+identity = ["uid"]
+managed = ["uid", "calendar", "title", "starts_at", "ends_at", "all_day", "status", "place"] # the source keeps these up to date
+
+[rules.gone] # deleted in the calendar, unless there is a text of yours
+do = "set"
+set = { status = "cancelled" }
+
+[access]
+ai = "propose"
+
+[capture]
+hint = "An invitation, a ticket with a date and time"
+examples = ["созвон завтра в 13", "dentist on Friday 10:30"]
+
+[present]
+quick = ["attended"]
+
+[present.card]
+title = "{title}"
+subtitle = "{starts_at}"
+
+[[present.view]]
+hero = { title = "{title}", subtitle = "{starts_at} – {ends_at}", badges = ["status", "attended"] }
+
+[[present.view]]
+facts = ["place", "people", "trip", "calendar"]
+
+[[present.view]]
+map = true
+when = { prop = "lat", op = "exists" }
+
+[[present.view]]
+body = true
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["title", "starts_at", "ends_at", "all_day", "place", "people"]
+
+[[present.edit]]
+title = { en = "More", ru = "Подробнее" }
+fields = ["trip", "status", "attended"]
+collapsed = true

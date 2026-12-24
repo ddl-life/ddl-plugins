@@ -1,0 +1,41 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.diary"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Diary", ru = "Дневник" }
+about = { en = "One entry per day and reviews of a week, month and year", ru = "Запись на каждый день и обзоры недели, месяца и года" }
+
+[guide]
+summary = "One note per day plus period reviews. Read before writing to the diary."
+file = "guide.md"
+
+[roles]
+diary = { en = "diary", ru = "дневник" }
+reviews = { en = "reviews", ru = "обзоры" }
+
+[sections]
+entry = { en = "Diary", ru = "Дневник" }
+good = { en = "What went well", ru = "Что было хорошо" }
+better = { en = "What could be better", ru = "Что можно лучше" }
+
+[[views]]
+id = "that-day"
+title = { en = "That day", ru = "В этот день" }
+kind = "timeline"
+types = ["*"]
+where = [{ prop = "date", op = "eq", value = "$page.date" }]
+
+[[views]]
+id = "days"
+title = { en = "Days", ru = "Дни" }
+kind = "calendar"
+types = ["diary-day"]
+date = "date"
+
+[[pages]]
+id = "diary"
+title = { en = "Diary", ru = "Дневник" }
+home = true
+blocks = [{ view = "days" }]

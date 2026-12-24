@@ -1,0 +1,77 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "place"
+version = "1.0"
+has = ["located"]
+title = { en = "Place", ru = "Место" }
+icon = "map-pin"
+about = "A country, a city, a cafe. What it lies in is its own `place`"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@places/{title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "Name", ru = "Название" }
+
+[properties.cover]
+kind = "file"
+title = { en = "Cover", ru = "Обложка" }
+
+[properties.level]
+kind = "choice"
+title = { en = "Kind", ru = "Вид" }
+choices.country = { en = "Country", ru = "Страна" }
+choices.region = { en = "Region", ru = "Регион" }
+choices.city = { en = "City", ru = "Город" }
+choices.spot = { en = "Spot", ru = "Точка" }
+
+[properties.been]
+kind = "yesno"
+title = { en = "Been there", ru = "Был здесь" }
+
+[properties.rating]
+kind = "rating"
+title = { en = "Rating", ru = "Оценка" }
+
+[rules]
+[rules.similar]
+equal = ["title", "level"]
+
+[access]
+ai = "propose"
+
+[present]
+quick = ["been", "rating"]
+
+[present.card]
+cover = "cover"
+title = "{title}"
+subtitle = "{place}"
+badges = ["level"]
+
+[[present.view]]
+hero = { cover = "cover", title = "{title}", subtitle = "{place}", badges = ["level", "been"] }
+
+[[present.view]]
+map = true
+
+[[present.view]]
+body = true
+
+[[present.view]]
+related = { relation = "here", kind = "cards" } # trips, events, pictures
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["title", "level", "place", "been", "rating"]
+
+[[present.edit]]
+title = { en = "More", ru = "Подробнее" }
+fields = ["cover", "lat", "lng"]
+collapsed = true

@@ -1,0 +1,115 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "task"
+version = "1.0"
+title = { en = "Task", ru = "Задача" }
+icon = "check"
+about = "Something to do. Lives as a line in any note"
+display = "{title}"
+form = ["title", "due", "priority", "repeat"]
+
+[keep]
+as = "line"
+
+[keep.line]
+box = { prop = "status", marks = { " " = "planned", "/" = "active", x = "done", - = "cancelled" } }
+tag = "#task"
+text = "title"
+into = { note = "@diary/{YYYY}/{YYYY-MM-DD}.md", section = "tasks" }
+
+[keep.line.fields]
+priority = { map = { "🔺" = "P1", "⏫" = "P2", "🔼" = "P3", "🔽" = "P4", "⏬" = "P5" } }
+repeat = { before = "🔁", words = true }
+created = { before = "➕" }
+start = { before = "🛫" }
+scheduled = { before = "⏳" }
+due = { before = "📅" }
+done = { before = "✅" }
+cancelled = { before = "❌" }
+task_id = { before = "🆔" }
+after = { before = "⛔" }
+
+[properties.title]
+kind = "text"
+required = true
+
+[properties.status]
+kind = "choice"
+required = true
+title = { en = "Status", ru = "Статус" }
+
+[properties.status.choices]
+planned = { en = "Planned", ru = "В планах" }
+active = { en = "In progress", ru = "В работе" }
+done = { en = "Done", ru = "Готово" }
+cancelled = { en = "Cancelled", ru = "Отменено" }
+
+[properties.priority]
+kind = "choice"
+title = { en = "Priority", ru = "Приоритет" }
+choices = ["P1", "P2", "P3", "P4", "P5"]
+
+[properties.due]
+kind = "date"
+title = { en = "Due", ru = "Срок" }
+
+[properties.scheduled]
+kind = "date"
+title = { en = "Scheduled", ru = "Запланирована" }
+
+[properties.start]
+kind = "date"
+title = { en = "Not before", ru = "Не раньше" }
+
+[properties.done]
+kind = "date"
+title = { en = "Done", ru = "Сделана" }
+
+[properties.cancelled]
+kind = "date"
+title = { en = "Cancelled", ru = "Отменена" }
+
+[properties.created]
+kind = "date"
+title = { en = "Created", ru = "Создана" }
+
+[properties.repeat]
+kind = "text"
+title = { en = "Repeats", ru = "Повтор" }
+
+[properties.task_id]
+kind = "text"
+
+[properties.after]
+kind = "text"
+title = { en = "After", ru = "После" }
+
+[time]
+start = "scheduled"
+
+[rules.repeat]
+when = { prop = "status", op = "eq", value = "done" }
+by = "repeat"
+move = ["due", "scheduled", "start"]
+clear = ["done"]
+
+[capture]
+hint = "Something the person has to do"
+examples = ["купить билеты до пятницы", "call mom tomorrow"]
+
+[present]
+quick = ["status", "due", "priority"]
+
+[[present.view]]
+hero = { title = "{title}", badges = ["status", "priority"] }
+
+[[present.view]]
+facts = ["due", "scheduled", "repeat", "start", "done"]
+
+[[present.edit]]
+fields = ["title", "due", "priority", "repeat"]
+
+[[present.edit]]
+title = { en = "Details", ru = "Подробнее" }
+fields = ["scheduled", "start", "after"]
+collapsed = true

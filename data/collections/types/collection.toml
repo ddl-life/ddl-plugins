@@ -1,0 +1,38 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "collection"
+version = "1.0"
+title = { en = "Collection", ru = "Коллекция" }
+about = "A named set of things of any type"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@collections/{title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+
+[properties.cover]
+kind = "file"
+
+[properties.goal]
+kind = "integer"
+title = { en = "How many in the full set", ru = "Сколько в полном наборе" }
+min = 1
+
+[rules]
+identity = ["title"]
+
+[[present.view]]
+hero = { title = "{title}" }
+
+[[present.view]]
+facts = ["goal"]
+
+[[present.view]]
+body = true
+
+[[present.view]]
+view = "inside"

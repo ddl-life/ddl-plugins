@@ -1,0 +1,16 @@
+#:schema ../../../../ddl-sdk/contract/manifest/trait.schema.json
+format = 1
+trait = "file"
+version = "1.0"
+title = { en = "Is a file", ru = "Это файл" }
+about = "A stored file and what is known about it"
+
+[properties.file]
+kind = "file"
+
+[properties.format]
+kind = "text"
+examples = ["image/jpeg"]
+
+[properties.bytes]
+kind = "integer"

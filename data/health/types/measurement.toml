@@ -1,0 +1,66 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "measurement"
+version = "1.0"
+title = { en = "Measurement", ru = "Замер" }
+icon = "ruler"
+about = "One reading: weight, blood pressure, temperature"
+display = "{value} {unit}"
+form = ["metric", "value", "value2", "unit"]
+
+[keep]
+as = "row"
+database = "@health/measurements"
+part = "{YYYY}.csv"
+
+[properties.at]
+kind = "datetime"
+required = true
+title = { en = "When", ru = "Когда" }
+
+[properties.metric]
+kind = "choice"
+required = true
+title = { en = "What", ru = "Что" }
+open = true
+choices.weight = { en = "Weight", ru = "Вес" }
+choices.pressure = { en = "Blood pressure", ru = "Давление" }
+choices.temperature = { en = "Temperature", ru = "Температура" }
+choices.glucose = { en = "Glucose", ru = "Глюкоза" }
+choices.height = { en = "Height", ru = "Рост" }
+choices.waist = { en = "Waist", ru = "Талия" }
+
+[properties.value]
+kind = "number"
+required = true
+title = { en = "Value", ru = "Значение" }
+
+# Only for pairs such as 120/80.
+[properties.value2]
+kind = "number"
+title = { en = "Second value", ru = "Второе значение" }
+
+[properties.unit]
+kind = "text"
+required = true
+title = { en = "Unit", ru = "Единица" }
+examples = ["kg", "mmHg", "°C"]
+
+# The zone it happened in. Never recounted later: a dinner at 19:00 in Bangkok stays at 19:00.
+[properties.tz]
+kind = "text"
+title = { en = "Time zone", ru = "Часовой пояс" }
+show = "hidden"
+
+[time]
+start = "at"
+
+[rules]
+identity = ["at", "metric"]
+
+[access]
+sensitive = true
+
+[capture]
+hint = "A body reading, often a photo of a device"
+examples = ["вес 78.4", "120/80"]

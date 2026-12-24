@@ -1,0 +1,80 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "document"
+version = "1.0"
+has = ["file"]
+title = { en = "Document", ru = "Документ" }
+icon = "file-badge"
+about = "A passport, a contract, an insurance policy: a file or a number with a term"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@documents/{title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "Title", ru = "Название" }
+
+[properties.category]
+kind = "choice"
+title = { en = "Kind", ru = "Вид" }
+open = true
+choices.identity = { en = "Identity", ru = "Личность" }
+choices.contract = { en = "Contract", ru = "Договор" }
+choices.insurance = { en = "Insurance", ru = "Страховка" }
+choices.certificate = { en = "Certificate", ru = "Справка" }
+
+[properties.number]
+kind = "secret"
+level = "yellow" # needed at every counter, so not red
+title = { en = "Number", ru = "Номер" }
+
+[properties.issued]
+kind = "date"
+title = { en = "Issued", ru = "Выдан" }
+
+[properties.expires]
+kind = "date"
+title = { en = "Valid until", ru = "Действует до" }
+
+[properties.owner]
+kind = "link"
+title = { en = "Whose", ru = "Чей" }
+to = "person"
+inverse = { name = "documents", title = { en = "Documents", ru = "Документы" } }
+
+[time]
+start = "expires" # shows up in the calendar when it runs out
+
+[access]
+sensitive = true
+lock = "offer"
+level = "yellow" # suggest encrypting it right in the form
+
+[capture]
+hint = "A scan or PDF of an official paper"
+
+[present]
+quick = ["expires"]
+
+[[present.view]]
+hero = { title = "{title}", badges = ["category"] }
+
+[[present.view]]
+facts = ["owner", "number", "issued", "expires"]
+
+[[present.view]]
+media = "file"
+
+[[present.view]]
+body = true
+
+[[present.edit]]
+fields = ["title", "category", "owner", "expires", "file"]
+
+[[present.edit]]
+title = { en = "More", ru = "Подробнее" }
+fields = ["number", "issued"]
+collapsed = true

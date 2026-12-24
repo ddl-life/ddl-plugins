@@ -1,0 +1,40 @@
+#:schema ../../../../ddl-sdk/contract/manifest/trait.schema.json
+format = 1
+trait = "shot"
+version = "1.0"
+title = { en = "Was shot", ru = "Снято камерой" }
+about = "A photo or a video: when, with what, who is in it"
+
+[properties.taken]
+kind = "datetime"
+title = { en = "Taken", ru = "Снято" }
+
+[properties.width]
+kind = "integer"
+title = { en = "Width", ru = "Ширина" }
+unit = "px"
+show = "hidden"
+
+[properties.height]
+kind = "integer"
+title = { en = "Height", ru = "Высота" }
+unit = "px"
+show = "hidden"
+
+[properties.camera]
+kind = "text"
+title = { en = "Camera", ru = "Камера" }
+show = "more"
+
+[properties.people]
+kind = "link"
+many = true
+title = { en = "People", ru = "Люди" }
+to = "person"
+inverse = { name = "shots", title = { en = "Photos and videos", ru = "Фото и видео" } }
+
+[properties.trip]
+kind = "link"
+title = { en = "Trip", ru = "Поездка" }
+to = "trip"
+inverse = { name = "shots", title = { en = "Photos and videos", ru = "Фото и видео" } }

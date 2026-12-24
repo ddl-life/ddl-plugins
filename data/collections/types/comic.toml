@@ -1,0 +1,101 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "comic"
+version = "1.0"
+has = ["collected"]
+title = { en = "Comic", ru = "Комикс" }
+about = "One issue or volume"
+display = "{series} #{issue}"
+form = ["series", "issue", "title", "cover"]
+required = ["title"] # of the traits
+
+[keep]
+as = "note"
+path = "@comics/{series}/{title}.md"
+
+[properties.series]
+kind = "text"
+required = true
+
+[properties.issue]
+kind = "text"
+
+[properties.publisher]
+kind = "text"
+
+[properties.authors]
+kind = "text"
+many = true
+
+[properties.year]
+kind = "integer"
+
+[properties.barcode]
+kind = "text"
+
+[properties.condition]
+kind = "text"
+
+[properties.status]
+kind = "choice"
+title = { en = "Reading", ru = "Чтение" }
+
+[properties.status.choices]
+planned = { en = "Planned", ru = "В планах" }
+active = { en = "In progress", ru = "В работе" }
+paused = { en = "On hold", ru = "На паузе" }
+done = { en = "Done", ru = "Готово" }
+cancelled = { en = "Cancelled", ru = "Отменено" }
+
+[properties.finished]
+kind = "date"
+
+[properties.owned]
+kind = "yesno"
+title = { en = "I have it", ru = "Есть у меня" }
+
+[time]
+start = "finished"
+
+[rules]
+identity = ["barcode"]
+
+[rules.similar]
+equal = ["series", "issue"]
+near = { year = "1" }
+
+[capture]
+hint = "A comic book issue or volume, often a cover photo"
+examples = ["Saga #12"]
+
+[present]
+quick = ["status", "rating"]
+
+[present.card]
+cover = "cover"
+title = "{title}"
+subtitle = "{series} #{issue}"
+badges = ["status"]
+
+[[present.view]]
+hero = { cover = "cover", title = "{title}", subtitle = "{series} #{issue}", badges = ["status"] }
+
+[[present.view]]
+facts = ["rating", "publisher", "year", "condition", "finished", "owned", "topics"]
+
+[[present.view]]
+body = true
+
+[[present.view]]
+related = { relation = "collections", kind = "list" }
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["title", "authors", "series", "issue", "cover"]
+
+[[present.edit]]
+title = { en = "Details", ru = "Подробнее" }
+fields = ["status", "publisher", "year", "condition", "finished", "owned", "rating", "topics", "collections"]
+collapsed = true

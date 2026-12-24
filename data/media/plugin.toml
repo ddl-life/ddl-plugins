@@ -1,0 +1,36 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.media"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Media", ru = "Медиа" }
+about = { en = "Pictures and videos", ru = "Фото и видео" }
+
+[guide]
+summary = "One object per picture or video. The file itself is stored apart. Read before searching or tagging media."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+located = "1"
+file = "1"
+collected = "1"
+person = "1"
+trip = "1"
+
+[roles]
+media = { en = "media", ru = "медиа" }
+
+[[views]]
+id = "all"
+title = { en = "Pictures", ru = "Снимки" }
+kind = "cards"
+types = ["shot"] # photos and videos together
+cover = "file"
+
+[[views]]
+id = "map"
+title = { en = "On the map", ru = "На карте" }
+kind = "map"
+types = ["located"]

@@ -1,0 +1,72 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.tasks"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Tasks", ru = "Задачи" }
+about = { en = "To-do items inside your notes", ru = "Дела прямо в заметках" }
+
+[guide]
+summary = "A task is a checkbox line in the note it belongs to. Never move or retype it, change its properties. Read before adding tasks."
+file = "guide.md"
+
+[sections]
+tasks = { en = "Tasks", ru = "Задачи" }
+
+[[views]]
+id = "today"
+title = { en = "Today", ru = "Сегодня" }
+kind = "list"
+types = ["task"]
+where = [
+  { prop = "status", op = "in", value = ["planned", "active"] },
+  { prop = "scheduled", op = "lte", value = "$today" },
+]
+sort = [{ by = "priority" }, { by = "due" }]
+
+[[views]]
+id = "late"
+title = { en = "Overdue", ru = "Просрочено" }
+kind = "list"
+types = ["task"]
+where = [{ prop = "status", op = "in", value = ["planned", "active"] }, { prop = "due", op = "lt", value = "$today" }]
+sort = [{ by = "due" }]
+
+[[views]]
+id = "here"
+title = { en = "Tasks", ru = "Задачи" }
+kind = "list"
+types = ["task"]
+where = [{ prop = "home", op = "eq", value = "$page" }]
+groupBy = "status"
+
+[[views]]
+id = "board"
+title = { en = "Board", ru = "Доска" }
+kind = "board"
+types = ["task"]
+groupBy = "status"
+
+[[views]]
+id = "plan"
+title = { en = "Calendar", ru = "Календарь" }
+kind = "calendar"
+types = ["task"]
+date = "scheduled"
+
+[[pages]]
+id = "tasks"
+title = { en = "Tasks", ru = "Задачи" }
+home = true
+blocks = [{ view = "late" }, { view = "today" }]
+
+[[pages]]
+id = "all"
+title = { en = "All tasks", ru = "Все задачи" }
+blocks = [
+  { tabs = [
+    { title = { en = "Board", ru = "Доска" }, blocks = [{ view = "board" }] },
+    { title = { en = "Calendar", ru = "Календарь" }, blocks = [{ view = "plan" }] },
+  ] },
+]

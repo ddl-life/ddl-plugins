@@ -1,0 +1,67 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "diary-day"
+version = "1.0"
+title = { en = "Day", ru = "День" }
+about = "Everything the person wrote about one day"
+display = "{date}"
+
+[keep]
+as = "note"
+path = "@diary/{YYYY}/{YYYY-MM-DD}.md"
+location = "fixed"
+
+[keep.template]
+en = """
+## {{section:entry}}
+
+## {{section:good}}
+
+## {{section:better}}
+"""
+
+[properties.date]
+kind = "date"
+required = true
+
+[properties.mood]
+kind = "rating"
+
+[time]
+start = "date"
+
+[access]
+sensitive = true
+lock = "offer"
+level = "green"
+delete = "person"
+
+[rules]
+identity = ["date"]
+text = { append = ["entry"] }
+
+[capture]
+hint = "Thoughts and events of the day, voice notes about oneself"
+examples = ["сегодня понял, что…"]
+
+[present]
+opens = "edit"
+quick = ["mood"]
+
+[[present.view]]
+hero = { title = "{date}" }
+
+[[present.view]]
+facts = ["mood"]
+
+[[present.view]]
+body = true
+
+[[present.view]]
+view = "that-day"
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["mood"]

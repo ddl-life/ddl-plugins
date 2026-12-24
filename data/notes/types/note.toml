@@ -1,0 +1,49 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "note"
+version = "1.0"
+title = { en = "Note", ru = "Заметка" }
+icon = "file-text"
+about = "A text on any subject. When nothing more exact fits"
+display = "{title}"
+
+[keep]
+as = "note"
+path = "@wiki/{title}.md"
+location = "free" # people sort their notes into folders themselves
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "Title", ru = "Название" }
+
+[properties.topics]
+kind = "text"
+many = true
+title = { en = "Topics", ru = "Темы" }
+
+[properties.source_url]
+kind = "url"
+title = { en = "Source", ru = "Источник" }
+
+[access]
+ai = "write"
+
+[capture]
+hint = "A thought, a quote or an article to keep, with no date, sum or place that matters"
+
+[present.card]
+title = "{title}"
+badges = ["topics"]
+
+[[present.view]]
+hero = { title = "{title}", badges = ["topics"] }
+
+[[present.view]]
+body = true
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["title", "topics"]

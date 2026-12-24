@@ -1,0 +1,46 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "meme"
+version = "1.0"
+has = ["collected"]
+title = { en = "Meme", ru = "Мем" }
+about = "One funny picture or video"
+display = "{title}"
+form = ["file", "title", "topics"]
+required = ["title"] # of the traits
+
+[keep]
+as = "note"
+path = "@memes/{title}.md"
+
+[properties.file]
+kind = "file"
+required = true
+
+[properties.words]
+kind = "text"
+title = { en = "Text in the picture", ru = "Текст на картинке" }
+
+[properties.origin_name]
+kind = "text"
+title = { en = "Where from", ru = "Откуда" }
+
+[capture]
+hint = "A funny picture or short video, usually forwarded, with little or no text"
+examples = ["пересланная картинка из канала"]
+
+[present]
+quick = ["rating"]
+
+[present.card]
+cover = "file"
+title = "{title}"
+
+[[present.view]]
+media = "file"
+
+[[present.view]]
+facts = ["topics", "collections"]
+
+[[present.edit]]
+fields = ["title", "topics", "collections"]

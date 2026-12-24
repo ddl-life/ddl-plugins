@@ -1,0 +1,77 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "meal"
+version = "1.0"
+title = { en = "Meal", ru = "Еда" }
+icon = "utensils"
+about = "Something eaten or drunk"
+display = "{title}"
+form = ["title", "photo", "kcal"]
+
+[keep]
+as = "row"
+database = "@health/meals"
+part = "{YYYY}.csv"
+
+[properties.date]
+kind = "date"
+required = true
+title = { en = "Date", ru = "Дата" }
+
+[properties.at]
+kind = "datetime"
+title = { en = "Time", ru = "Время" }
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "What", ru = "Что" }
+
+[properties.photo]
+kind = "file"
+title = { en = "Photo", ru = "Фото" }
+
+[properties.kcal]
+kind = "number"
+title = { en = "Energy", ru = "Калории" }
+unit = "kcal"
+
+[properties.protein_g]
+kind = "number"
+title = { en = "Protein", ru = "Белки" }
+unit = "g"
+
+[properties.fat_g]
+kind = "number"
+title = { en = "Fat", ru = "Жиры" }
+unit = "g"
+
+[properties.carbs_g]
+kind = "number"
+title = { en = "Carbs", ru = "Углеводы" }
+unit = "g"
+
+[properties.fiber_g]
+kind = "number"
+title = { en = "Fibre", ru = "Клетчатка" }
+unit = "g"
+
+[time]
+start = "date"
+
+[[rollups]]
+into = "health-day"
+per = "day"
+set = { food_kcal = { sum = "kcal" } }
+
+[access]
+sensitive = true
+
+[capture]
+hint = "A photo of a plate or a label, a text about food"
+examples = ["съел два яйца и тост"]
+
+[present.card]
+cover = "photo"
+title = "{title}"
+subtitle = "{kcal}"

@@ -1,0 +1,73 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "collectible"
+version = "1.0"
+has = ["collected"]
+title = { en = "Item", ru = "Предмет" }
+about = "Anything collected that has no type of its own: stamps, vinyl, wine"
+display = "{title}"
+form = ["title", "collections", "cover"]
+required = ["title", "collections"] # of the traits
+
+[keep]
+as = "note"
+path = "@collections/items/{title}.md"
+
+[properties.maker]
+kind = "text"
+
+[properties.year]
+kind = "integer"
+
+[properties.number]
+kind = "text"
+
+[properties.condition]
+kind = "text"
+
+[properties.acquired]
+kind = "date"
+
+[properties.place]
+kind = "text"
+
+[properties.owned]
+kind = "yesno"
+title = { en = "I have it", ru = "Есть у меня" }
+
+[time]
+start = "acquired"
+
+[rules.similar]
+equal = ["title"]
+near = { year = "1" }
+
+[present]
+quick = ["rating"]
+
+[present.card]
+cover = "cover"
+title = "{title}"
+
+[[present.view]]
+hero = { cover = "cover", title = "{title}" }
+
+[[present.view]]
+facts = ["rating", "maker", "year", "number", "condition", "acquired", "place", "owned", "topics"]
+
+[[present.view]]
+body = true
+
+[[present.view]]
+related = { relation = "collections", kind = "list" }
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["title", "cover"]
+
+[[present.edit]]
+title = { en = "Details", ru = "Подробнее" }
+fields = ["maker", "year", "number", "condition", "acquired", "place", "owned", "rating", "topics", "collections"]
+collapsed = true

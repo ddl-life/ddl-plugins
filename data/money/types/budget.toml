@@ -1,0 +1,69 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "budget"
+version = "1.0"
+has = ["priced"]
+title = { en = "Plan", ru = "План" }
+icon = "calendar-clock"
+about = "Expected money: a limit for a category or a bill to pay"
+display = "{title} {amount} {currency}"
+required = ["amount", "currency"] # of the traits
+
+[keep]
+as = "row"
+database = "@money/plans"
+path = "@money/plans/{title}.md"
+
+[properties.title]
+kind = "text"
+required = true
+title = { en = "What", ru = "Что" }
+
+[properties.category]
+kind = "choice"
+required = true
+title = { en = "Kind", ru = "Вид" }
+choices.limit = { en = "Limit", ru = "Лимит" }
+choices.bill = { en = "Bill", ru = "Платёж" }
+choices.income = { en = "Income", ru = "Доход" }
+
+[properties.due]
+kind = "date"
+title = { en = "Due", ru = "Срок" }
+
+[properties.repeat]
+kind = "text"
+title = { en = "Repeats", ru = "Повтор" }
+examples = ["every month on the 1st"]
+
+[properties.account]
+kind = "link"
+title = { en = "Account", ru = "Счёт" }
+to = "account"
+inverse = { name = "plans", title = { en = "Plans", ru = "Планы" } }
+
+[properties.paid_by]
+kind = "link"
+many = true
+title = { en = "Paid", ru = "Оплачено" }
+to = "payment"
+inverse = { name = "plan", title = { en = "Planned as", ru = "По плану" } }
+
+[time]
+start = "due"
+
+[rules]
+identity = ["title", "due"]
+
+[access]
+ai = "propose"
+guests = "none"
+
+[[present.view]]
+hero = { title = "{title}", subtitle = "{amount} {currency}", badges = ["category"] }
+
+[[present.view]]
+facts = ["due", "repeat", "account"]
+
+[[present.view]]
+related = { relation = "paid_by", kind = "list" }

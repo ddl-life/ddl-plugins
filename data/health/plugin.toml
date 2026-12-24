@@ -1,0 +1,55 @@
+#:schema ../../../ddl-sdk/contract/manifest/plugin.schema.json
+format = 1
+id = "core.health"
+kind = "data"
+version = "1.0.0"
+api = 1
+name = { en = "Health", ru = "Здоровье" }
+about = { en = "Sleep, workouts, food, measurements and doctors", ru = "Сон, тренировки, еда, замеры и врачи" }
+
+[guide]
+summary = "Days, sleep and workouts come from devices, the rest is typed. Sensitive: read only what the question needs."
+file = "guide.md"
+
+# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
+[uses]
+timed = "1"
+located = "1"
+file = "1"
+period = "1"
+person = "1"
+organization = "1"
+
+[roles]
+health = { en = "health", ru = "здоровье" }
+
+[[views]]
+id = "steps"
+title = { en = "Steps", ru = "Шаги" }
+kind = "chart"
+types = ["health-day"]
+date = "date"
+summary = { steps = "avg" }
+
+[[views]]
+id = "weight"
+title = { en = "Weight", ru = "Вес" }
+kind = "chart"
+types = ["measurement"]
+where = [{ prop = "metric", op = "eq", value = "weight" }]
+date = "at"
+summary = { value = "avg" }
+
+[[views]]
+id = "ate"
+title = { en = "Food of the day", ru = "Еда за день" }
+kind = "table"
+types = ["meal"]
+where = [{ prop = "date", op = "eq", value = "$page.date" }]
+summary = { kcal = "sum", protein_g = "sum" }
+
+[[pages]]
+id = "health"
+title = { en = "Health", ru = "Здоровье" }
+home = true
+blocks = [{ view = "steps" }, { view = "weight" }]

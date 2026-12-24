@@ -1,0 +1,82 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "workout"
+version = "1.0"
+has = ["timed", "located"]
+title = { en = "Workout", ru = "Тренировка" }
+icon = "dumbbell"
+about = "One training session"
+display = "{sport} {date}"
+form = ["sport", "starts_at", "duration_min"]
+
+[keep]
+as = "row"
+database = "@health/workouts"
+part = "{YYYY}.csv"
+path = "@health/workouts/{YYYY-MM-DD} {sport}.md"
+
+[properties.date]
+kind = "date"
+required = true
+title = { en = "Date", ru = "Дата" }
+
+[properties.sport]
+kind = "text"
+required = true
+title = { en = "Sport", ru = "Вид" }
+examples = ["swimming", "gym", "walking"]
+
+[properties.title]
+kind = "text"
+title = { en = "Name", ru = "Название" }
+
+[properties.duration_min]
+kind = "minutes"
+title = { en = "Duration", ru = "Длительность" }
+
+[properties.distance_m]
+kind = "number"
+title = { en = "Distance", ru = "Расстояние" }
+unit = "m"
+
+[properties.calories]
+kind = "number"
+title = { en = "Energy spent", ru = "Расход энергии" }
+unit = "kcal"
+
+[properties.hr_avg]
+kind = "number"
+title = { en = "Average pulse", ru = "Средний пульс" }
+unit = "bpm"
+
+[properties.device_id]
+kind = "text"
+title = { en = "Id on the device", ru = "Номер на устройстве" }
+show = "hidden"
+
+[time]
+start = "starts_at"
+end = "ends_at"
+
+[rules]
+identity = ["device_id"]
+
+[rules.similar] # the watch and the phone recorded the same run
+equal = ["date", "sport"]
+near = { starts_at = "15m" }
+
+[access]
+sensitive = true
+
+[[present.view]]
+hero = { title = "{sport}", subtitle = "{date}" }
+
+[[present.view]]
+facts = ["duration_min", "distance_m", "calories", "hr_avg", "place"]
+
+[[present.view]]
+map = true
+when = { prop = "lat", op = "exists" }
+
+[[present.view]]
+body = true

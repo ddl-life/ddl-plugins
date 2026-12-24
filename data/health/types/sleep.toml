@@ -1,0 +1,60 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "sleep"
+version = "1.0"
+has = ["timed"]
+title = { en = "Sleep", ru = "Сон" }
+icon = "moon"
+about = "One night or nap"
+display = "{date}"
+required = ["starts_at", "ends_at"] # of the traits
+
+[keep]
+as = "row"
+database = "@health/sleep"
+part = "{YYYY}.csv"
+
+[properties.date]
+kind = "date"
+required = true
+title = { en = "Morning of", ru = "Утро дня" }
+
+[properties.asleep_min]
+kind = "minutes"
+title = { en = "Asleep", ru = "Спал" }
+
+[properties.deep_min]
+kind = "minutes"
+title = { en = "Deep", ru = "Глубокий" }
+
+[properties.light_min]
+kind = "minutes"
+title = { en = "Light", ru = "Лёгкий" }
+
+[properties.rem_min]
+kind = "minutes"
+title = { en = "REM", ru = "Быстрый" }
+
+[properties.awake_min]
+kind = "minutes"
+title = { en = "Awake", ru = "Без сна" }
+
+[properties.device_id]
+kind = "text"
+title = { en = "Id on the device", ru = "Номер на устройстве" }
+show = "hidden"
+
+[time]
+start = "starts_at"
+end = "ends_at"
+
+[rules]
+identity = ["device_id"]
+
+[[rollups]]
+into = "health-day"
+per = "day"
+set = { sleep_min = { sum = "asleep_min" } }
+
+[access]
+sensitive = true

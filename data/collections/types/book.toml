@@ -1,0 +1,116 @@
+#:schema ../../../../ddl-sdk/contract/manifest/type.schema.json
+format = 1
+type = "book"
+version = "1.0"
+has = ["collected"]
+title = { en = "Book", ru = "Книга" }
+about = "One book, on paper or as a file"
+display = "{title} · {authors}"
+form = ["title", "authors", "status", "cover"]
+required = ["title"] # of the traits
+
+[keep]
+as = "note"
+path = "@library/{title}.md"
+
+[keep.template]
+en = """
+## {{section:notes}}
+
+## {{section:quotes}}
+"""
+ru = """
+## {{section:notes}}
+
+## {{section:quotes}}
+"""
+
+[properties.authors]
+kind = "text"
+many = true
+
+[properties.year]
+kind = "integer"
+
+[properties.isbn]
+kind = "text"
+
+[properties.file]
+kind = "file"
+
+[properties.status]
+kind = "choice"
+title = { en = "Reading", ru = "Чтение" }
+
+[properties.status.choices]
+planned = { en = "Planned", ru = "В планах" }
+active = { en = "In progress", ru = "В работе" }
+paused = { en = "On hold", ru = "На паузе" }
+done = { en = "Done", ru = "Готово" }
+cancelled = { en = "Cancelled", ru = "Отменено" }
+
+[properties.started]
+kind = "date"
+
+[properties.finished]
+kind = "date"
+
+[properties.place]
+kind = "text"
+title = { en = "Shelf", ru = "Полка" }
+
+[properties.lent_to]
+kind = "link"
+to = "person"
+inverse = { name = "borrowed", title = { en = "Borrowed", ru = "Взял почитать" } }
+
+[properties.owned]
+kind = "yesno"
+title = { en = "I have it", ru = "Есть у меня" }
+
+[time]
+start = "finished"
+
+[rules]
+identity = ["isbn"]
+text = { append = ["quotes"] }
+
+[rules.similar]
+equal = ["title"]
+near = { year = "1" }
+
+[capture]
+hint = "A book: title, author, cover photo or ISBN"
+examples = ["прочитать «Думай медленно… решай быстро»"]
+
+[present]
+quick = ["status", "rating"]
+
+[present.card]
+cover = "cover"
+title = "{title}"
+subtitle = "{authors}"
+badges = ["status"]
+
+[[present.view]]
+hero = { cover = "cover", title = "{title}", subtitle = "{authors}", badges = ["status"] }
+
+[[present.view]]
+facts = ["rating", "year", "started", "finished", "place", "lent_to", "owned", "topics"]
+
+[[present.view]]
+body = true
+
+[[present.view]]
+related = { relation = "collections", kind = "list" }
+
+[[present.view]]
+extensions = true
+
+[[present.edit]]
+fields = ["title", "authors", "cover"]
+
+[[present.edit]]
+title = { en = "Details", ru = "Подробнее" }
+fields = ["status", "year", "started", "finished", "place", "lent_to", "owned", "rating", "topics", "collections"]
+collapsed = true
