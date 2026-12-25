@@ -14,8 +14,6 @@ file = "guide.md"
 # Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
 [uses]
 period = "1"
-person = "1"
-place = "1"
 timed = "1"
 located = "1"
 priced = "1"
@@ -23,6 +21,8 @@ file = "1"
 
 # A trip gains their pages and links once they are installed, and works without them.
 [optional]
+person = "1"
+place = "1"
 expense = "1"
 event = "1"
 shot = "1"

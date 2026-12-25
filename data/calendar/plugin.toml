@@ -15,6 +15,9 @@ file = "guide.md"
 [uses]
 timed = "1"
 located = "1"
+
+# Links open once these are installed.
+[optional]
 person = "1"
 
 [roles]

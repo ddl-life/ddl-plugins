@@ -4,7 +4,6 @@ id = "core.places"
 kind = "data"
 version = "1.0.0"
 api = 1
-base = true # in every vault
 name = { en = "Places", ru = "Места" }
 about = { en = "Countries, cities and spots", ru = "Страны, города и точки на карте" }
 
