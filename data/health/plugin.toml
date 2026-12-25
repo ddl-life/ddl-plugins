@@ -21,7 +21,6 @@ period = "1"
 # Links open once these are installed.
 [optional]
 person = "1"
-organization = "1"
 
 [roles]
 health = { en = "health", ru = "здоровье" }

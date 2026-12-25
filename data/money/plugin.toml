@@ -15,10 +15,6 @@ file = "guide.md"
 [uses]
 priced = "1"
 
-# Links open once these are installed.
-[optional]
-organization = "1"
-
 [roles]
 money = { en = "money", ru = "деньги" }
 accounts = { en = "money/accounts", ru = "деньги/счета" }
