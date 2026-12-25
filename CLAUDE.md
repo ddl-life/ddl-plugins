@@ -2,7 +2,7 @@
 
 DDL is a personal data platform: **one home for a person's data, and every app works with it.** The name is temporary.
 
-This repository holds our plugins. For now these are data types: TOML manifests in `data/<topic>/`, no code. **It will be public, MIT.** Write everything in English; titles for people also in Russian.
+This repository holds our plugins. For now these are data types: TOML manifests in `data/<topic>/`, no code. **It is public, MIT.** Write everything in English; titles for people also in Russian.
 
 ## Neighbours
 
