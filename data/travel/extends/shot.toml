@@ -1,0 +1,10 @@
+#:schema ../../../../ddl-sdk/contract/manifest/extend.schema.json
+# On the trait, so photos and videos both get it.
+format = 1
+extends = "shot"
+
+[properties.trip]
+kind = "link"
+title = { en = "Trip", ru = "Поездка" }
+to = "trip"
+inverse = { name = "shots", title = { en = "Photos and videos", ru = "Фото и видео" } }

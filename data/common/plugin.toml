@@ -8,7 +8,8 @@ name = { en = "Common", ru = "Общее" }
 about = { en = "Building blocks shared by all types", ru = "Общие части для всех типов" }
 
 # `located` points to a place, so the two are always installed together.
-[uses]
+# Links open once these are installed.
+[optional]
 place = "1"
 collection = "1"
 

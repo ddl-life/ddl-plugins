@@ -5,19 +5,14 @@ kind = "data"
 version = "1.0.0"
 api = 1
 name = { en = "People", ru = "Люди" }
-about = { en = "The people in your life and the companies you deal with", ru = "Люди в вашей жизни и организации" }
+about = { en = "The people in your life and other contacts", ru = "Люди в вашей жизни и другие контакты" }
 
 [guide]
-summary = "One object per person or company. Link to it instead of writing a name. Read before adding people."
+summary = "One object per person or contact. Link to it instead of writing a name. Read before adding people."
 file = "guide.md"
-
-# Versions this plugin was made for: "1" is any 1.x, "1.2" is 1.2 and later 1.x, ["1", "2"] is both.
-[uses]
-place = "1"
 
 [roles]
 people = { en = "people", ru = "люди" }
-organizations = { en = "organizations", ru = "организации" }
 
 [[views]]
 id = "people"

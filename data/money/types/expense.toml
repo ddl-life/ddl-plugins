@@ -33,12 +33,6 @@ choices.health = { en = "Health", ru = "Здоровье" }
 choices.fun = { en = "Fun", ru = "Отдых" }
 choices.other = { en = "Other", ru = "Прочее" }
 
-[properties.trip]
-kind = "link"
-title = { en = "Trip", ru = "Поездка" }
-to = "trip"
-inverse = { name = "expenses", title = { en = "Costs", ru = "Расходы" } }
-
 [properties.shared]
 kind = "yesno"
 title = { en = "Split with others", ru = "Делим с другими" }
@@ -74,7 +68,7 @@ quick = ["category"]
 hero = { title = "{amount} {currency}", subtitle = "{title} · {date}", badges = ["category"] }
 
 [[present.view]]
-facts = ["account", "payee", "trip", "base_amount", "at"]
+facts = ["account", "payee", "base_amount", "at"]
 
 [[present.view]]
 media = "receipt"
@@ -91,5 +85,5 @@ fields = ["amount", "currency", "category", "title", "date"]
 
 [[present.edit]]
 title = { en = "More", ru = "Подробнее" }
-fields = ["account", "payee", "trip", "receipt", "shared"]
+fields = ["account", "payee", "receipt", "shared"]
 collapsed = true

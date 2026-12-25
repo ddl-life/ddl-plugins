@@ -4,7 +4,7 @@ type = "person"
 version = "1.0"
 title = { en = "Person", ru = "Человек" }
 icon = "user"
-about = "Somebody you know. Yourself too"
+about = "Somebody you know, yourself too. A company without a person is a contact with the name of the company"
 display = "{title}"
 
 [keep]
@@ -55,11 +55,10 @@ private = true
 kind = "text"
 title = { en = "City", ru = "Город" }
 
-[properties.works_at]
-kind = "link"
-title = { en = "Works at", ru = "Где работает" }
-to = "organization"
-inverse = { name = "staff", title = { en = "People here", ru = "Кто здесь работает" } }
+# A plain text on purpose: a company is not an object of its own.
+[properties.organization]
+kind = "text"
+title = { en = "Organization", ru = "Организация" }
 
 [properties.related]
 kind = "link"
@@ -90,7 +89,7 @@ badges = ["relation"]
 hero = { cover = "photo", title = "{title}", badges = ["relation"] }
 
 [[present.view]]
-facts = ["birthday", "phones", "emails", "messenger", "city", "works_at", "related"]
+facts = ["birthday", "phones", "emails", "messenger", "city", "organization", "related"]
 
 [[present.view]]
 body = true
@@ -106,9 +105,9 @@ fields = ["title", "relation", "birthday", "photo"]
 
 [[present.edit]]
 title = { en = "Contacts", ru = "Контакты" }
-fields = ["phones", "emails", "messenger", "city"]
+fields = ["phones", "emails", "messenger", "city", "organization"]
 
 [[present.edit]]
 title = { en = "Connections", ru = "Связи" }
-fields = ["works_at", "related"]
+fields = ["related"]
 collapsed = true

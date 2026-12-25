@@ -42,14 +42,14 @@ facts = ["taken", "place", "camera"]
 related = { relation = "people", kind = "list" }
 
 [[present.view]]
-related = { relation = "trip", kind = "cards" }
-
-[[present.view]]
 map = true
 when = { prop = "lat", op = "exists" }
 
+[[present.view]]
+extensions = true
+
 [[present.edit]]
-fields = ["title", "people", "trip", "topics", "collections"]
+fields = ["title", "people", "topics", "collections"]
 
 [[present.edit]]
 title = { en = "Place and time", ru = "Место и время" }

@@ -1,0 +1,10 @@
+#:schema ../../../../ddl-sdk/contract/manifest/extend.schema.json
+# An expense makes sense without a trip, so Travel brings the link, not Money.
+format = 1
+extends = "expense"
+
+[properties.trip]
+kind = "link"
+title = { en = "Trip", ru = "Поездка" }
+to = "trip"
+inverse = { name = "expenses", title = { en = "Costs", ru = "Расходы" } }

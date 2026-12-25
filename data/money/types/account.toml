@@ -32,10 +32,8 @@ min = 3
 max = 5
 
 [properties.bank]
-kind = "link"
+kind = "text"
 title = { en = "Bank", ru = "Банк" }
-to = "organization"
-inverse = { name = "accounts", title = { en = "Accounts", ru = "Счета" } }
 
 # The full number is not asked for on purpose.
 [properties.number_tail]

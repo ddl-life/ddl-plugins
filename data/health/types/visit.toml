@@ -36,10 +36,8 @@ to = "person"
 inverse = { name = "visits", title = { en = "Visits", ru = "Приёмы" } }
 
 [properties.clinic]
-kind = "link"
+kind = "text"
 title = { en = "Clinic", ru = "Клиника" }
-to = "organization"
-inverse = { name = "visits", title = { en = "Visits", ru = "Приёмы" } }
 
 [properties.illness]
 kind = "link"
