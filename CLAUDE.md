@@ -27,7 +27,8 @@ It checks all types together as one vault. The schemas are there too, so an edit
 
 - **The file is named after what it defines:** `types/expense.toml` holds `type = "expense"`.
 - **A shared property is a trait.** Look into `common/` and the traits of others before adding a property. One name means one kind of value in the whole vault: `start` cannot be a day here and a moment there.
-- **Take from another plugin only what you name in `[uses]`,** with a version.
+- **`[uses]` is what a plugin is built from, `[optional]` what it links to.** Both with versions. A link never makes a plugin require another one: every plugin works alone, and the link opens once the other type is installed.
+- **The special points to the general.** An expense makes sense without a trip, so Travel adds the link in `extends/`, not Money.
 - **Names never change, titles may.** Properties, types and choices are English and are never translated. `title` has `en`, always, and `ru`.
 - **Relations are declared once,** with `inverse`: the other side sees them by itself.
 - **A locked property cannot name, sort or match objects:** the server cannot read it.
