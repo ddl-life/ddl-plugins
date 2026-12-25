@@ -6,14 +6,15 @@ This repository holds our plugins. For now these are data types: TOML manifests 
 
 ## Neighbours
 
-Clone all four next to each other, the checks rely on it.
+Clone them next to each other, the checks rely on it.
 
 | | |
 |---|---|
 | [ddl-wiki](https://github.com/ddl-life/ddl-wiki) | All documentation, in Russian. Start with its `README.md` |
 | [ddl-sdk](https://github.com/ddl-life/ddl-sdk) | API contract, manifest schemas and checks, examples |
 | [ddl-plugins](https://github.com/ddl-life/ddl-plugins) | Data types as TOML manifests |
-| [ddl-platform](https://github.com/ddl-life/ddl-platform) | Server, app, infrastructure |
+| [ddl-platform](https://github.com/ddl-life/ddl-platform) | Server, infrastructure |
+| [ddl-app](https://github.com/ddl-life/ddl-app) | The main app |
 
 ## Check
 
