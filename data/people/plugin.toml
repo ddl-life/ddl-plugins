@@ -4,6 +4,7 @@ id = "core.people"
 kind = "data"
 version = "1.0.0"
 api = 1
+base = true # in every vault
 name = { en = "People", ru = "Люди" }
 about = { en = "The people in your life and the companies you deal with", ru = "Люди в вашей жизни и организации" }
 

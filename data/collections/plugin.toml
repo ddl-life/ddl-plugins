@@ -4,6 +4,7 @@ id = "core.collections"
 kind = "data"
 version = "1.0.0"
 api = 1
+base = true # in every vault
 name = { en = "Collections", ru = "Коллекции" }
 about = { en = "Books, comics, memes and anything else you collect", ru = "Книги, комиксы, мемы и всё, что вы собираете" }
 

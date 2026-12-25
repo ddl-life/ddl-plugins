@@ -17,7 +17,6 @@ located = "1"
 file = "1"
 collected = "1"
 person = "1"
-trip = "1"
 
 [roles]
 media = { en = "media", ru = "медиа" }

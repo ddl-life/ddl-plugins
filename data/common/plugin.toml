@@ -4,6 +4,7 @@ id = "core.common"
 kind = "data"
 version = "1.0.0"
 api = 1
+base = true # in every vault
 name = { en = "Common", ru = "Общее" }
 about = { en = "Building blocks shared by all types", ru = "Общие части для всех типов" }
 

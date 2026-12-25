@@ -16,7 +16,6 @@ file = "guide.md"
 timed = "1"
 located = "1"
 person = "1"
-trip = "1"
 
 [roles]
 calendar = { en = "calendar", ru = "календарь" }

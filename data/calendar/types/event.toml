@@ -40,12 +40,6 @@ title = { en = "With", ru = "С кем" }
 to = "person"
 inverse = { name = "events", title = { en = "Events", ru = "События" } }
 
-[properties.trip]
-kind = "link"
-title = { en = "Trip", ru = "Поездка" }
-to = "trip"
-inverse = { name = "events", title = { en = "Events", ru = "События" } }
-
 # Set by the connector. The same invitation in two calendars is one event.
 [properties.uid]
 kind = "text"
@@ -87,7 +81,7 @@ subtitle = "{starts_at}"
 hero = { title = "{title}", subtitle = "{starts_at} – {ends_at}", badges = ["status", "attended"] }
 
 [[present.view]]
-facts = ["place", "people", "trip", "calendar"]
+facts = ["place", "people", "calendar"]
 
 [[present.view]]
 map = true
@@ -104,5 +98,5 @@ fields = ["title", "starts_at", "ends_at", "all_day", "place", "people"]
 
 [[present.edit]]
 title = { en = "More", ru = "Подробнее" }
-fields = ["trip", "status", "attended"]
+fields = ["status", "attended"]
 collapsed = true

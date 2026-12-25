@@ -14,6 +14,7 @@ data/money/
   plugin.toml     name, version, types taken from other plugins, views
   traits/         sets of properties shared by several types
   types/          one file per type: properties, storage, rules, access, how it looks
+  extends/        properties added to types of other plugins, such as a trip to an expense
 ```
 
 `connectors/` (Telegram, mail, calendars) and `managers/` (sorting the inbox) will come later.

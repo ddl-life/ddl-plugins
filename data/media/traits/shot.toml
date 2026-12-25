@@ -32,9 +32,3 @@ many = true
 title = { en = "People", ru = "Люди" }
 to = "person"
 inverse = { name = "shots", title = { en = "Photos and videos", ru = "Фото и видео" } }
-
-[properties.trip]
-kind = "link"
-title = { en = "Trip", ru = "Поездка" }
-to = "trip"
-inverse = { name = "shots", title = { en = "Photos and videos", ru = "Фото и видео" } }
